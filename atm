@@ -1,0 +1,55 @@
+#include<stdio.h>
+int main(){
+	int pin,option;
+	float amount;
+	float balance=10000;
+	
+	printf("Enter ATM Pin:");
+	scanf("%d",&pin);
+	
+	if(pin!=6410){
+		printf("invalid pin!Access denied");
+		return 0;
+	}
+	
+	while(1){
+		printf("\n------ATM MENU------");
+		printf("\n1.Check balance");
+		printf("\n2.Deposit Amount");
+		printf("\n3.Withdraw Amount");
+		printf("\n4.Exit");
+		
+		printf("\nEnter your choice:");
+		scanf("%d",&option);
+		
+		switch(option){
+			case 1:
+				printf("Current Balance:%.2f",balance);
+				break;
+			case 2:
+				printf("Enter Deposit Amount:");
+				scanf("%f",&amount);
+				balance+=amount;
+				printf("Amount Deposited successfully!");
+				break;
+			case 3:
+				printf("Enter your Withdraw Amount:");
+				scanf("%f",&amount);
+				if(amount>balance){
+					printf("insufficient amount");
+				}else{
+					balance-=amount;
+					printf("Withdrawal successfully!");
+				}
+				break;
+			case 4:
+				printf("Thank you for visited");
+				break;
+			default:
+				printf("invalid option");
+				
+			
+				
+		}
+	}
+}
